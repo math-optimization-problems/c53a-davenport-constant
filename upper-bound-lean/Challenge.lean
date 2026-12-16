@@ -13,12 +13,13 @@ Formalization of `teorth/optimizationproblems` constant `53a`:
   C_53 := sup_{n ≥ 2} (D(C_n^3) - 1) / (n - 1),
 
 where `D(C_n^3)` is the Davenport constant of the rank-3 finite abelian group `(ℤ/nℤ)^3`.
-We establish the unconditional, 100% axiom-free upper bound
+Target inequality:
 
-  C_53 ≤ 1679 / 434  (≈ 3.86866359 < 3.8687 < 4),
+  C_53 ≤ 1679 / 434  (≈ 3.86866359 < 38687 / 10000 < 4).
 
-strictly improving the prior upper bound `C_53 ≤ 4` by more than `0.1313` with zero external
-axioms.
+This file states the definitions and target statement (with a `sorry` placeholder for
+Comparator verification); the proof in `Solution.lean` uses only Lean's standard axioms
+(`propext`, `Quot.sound`, `Classical.choice`).
 -/
 
 @[expose] public section
@@ -58,7 +59,7 @@ abbrev TargetStatement : Prop :=
   C_53 < (38687 : ℝ) / (10000 : ℝ) ∧
   C_53 < (4 : ℝ)
 
-/-- Advertised theorem for Palomar Comparator verification. -/
+/-- Comparator target. -/
 theorem c53a_davenport_upper_bound : TargetStatement := by
   sorry
 
