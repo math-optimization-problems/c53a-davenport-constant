@@ -1,0 +1,185 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Axiom-Free Exact Rational Upper Bound on the Davenport Constant of C_n^3 (C_53 <= 1679/434)"
+  description: >-
+    Self-contained, unconditional Lean 4.36.0 + Mathlib v4.36.0
+    formalization proving an exact rational upper bound on the
+    asymptotic Davenport constant ratio for rank-3 finite abelian groups C_n^3
+    (teorth/optimizationproblems constant 53a):
+    C_53 := sup_{n >= 2} (D(C_n^3) - 1) / (n - 1) <= 1679 / 434
+    (approx 3.86866359 < 38687 / 10000 < 4), improving the prior upper bound
+    C_53 <= 4 by more than 0.1313 with ZERO external axioms. Every underlying
+    zero-sum theorem is proved from first principles: Olson's prime-power
+    group-ring nilpotency theorem (D(C_{p^a}^3) = 3 p^a - 2 and mod-p
+    congruences), eta(C_p^2) <= 3p - 2, Ronyai's theorem s(C_p^2) <= 4p - 2,
+    Olson/Zhang's bound s_{<= 2p - 2}(C_p^3) <= 4p - 2, Bhowmik-Schlage-Puchta
+    Lemmas 2.1 and 2.2, Wang-Zhao's rank-2 short zero-sum theorem (3k <= 2p)
+    via binomial-basis polynomial interpolation, 3D Loomis-Whitney projection
+    expansion, a self-contained real-cosine flat Fejer-Parseval spectral
+    expansion theorem proving both the closed-form infinite tail
+    eta(C_p^3) <= 232 p for ALL primes p >= 101 and kernel-verified monotone
+    pure-Nat certificates for finite primes, and a universal strong induction
+    on the largest prime-power divisor Q(n) = p_max(n)^{v_{p_max(n)}(n)}
+    establishing 434 D(C_n^3) + 377 Q(n) + 868 <= 1679 n for all n >= 2.
+    Built directly on Mathlib v4.36.0 with zero external Lean dependencies,
+    zero sorry, zero set_option, zero native_decide, and only the three
+    standard axioms [propext, Classical.choice, Quot.sound].
+  authors:
+    - "G. Du"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "G. Du"
+
+classification:
+  arxiv:
+    - "math.NT"
+    - "math.CO"
+  msc2020:
+    - "11B30"
+    - "11B75"
+    - "11P70"
+    - "20K01"
+
+sources:
+  - title: "Universal Prime-Power Induction and Self-Contained Flat Fejer-Parseval Bounds for D(C_n^3) (C_53 <= 1679/434)"
+    type: "original-proof"
+    relationship: "other"
+    note: >-
+      Original unconditional, completely axiom-free proof establishing
+      434 D(C_n^3) + 377 Q(n) + 868 <= 1679 n for all n >= 2 and hence
+      C_53 <= 1679 / 434 < 38687 / 10000 < 4 via group-ring nilpotency,
+      binomial-basis polynomial interpolation, 3D Loomis-Whitney expansion,
+      and flat Fejer-Parseval spectral growth.
+  - title: "A combinatorial problem on finite Abelian groups, I"
+    authors:
+      - "John E. Olson"
+    id: "DOI:10.1016/0022-314X(69)90021-3"
+    type: "paper"
+    location: "https://doi.org/10.1016/0022-314X(69)90021-3"
+    relationship: "background"
+    note: >-
+      Proves D(C_{p^a}^r) = r(p^a - 1) + 1 via group-ring nilpotency over F_p.
+      Formalized from first principles in C53a/Olson.lean.
+    author_endorsement: "not-contacted"
+  - title: "On a conjecture of Kemnitz"
+    authors:
+      - "Lajos Ronyai"
+    id: "DOI:10.1007/s004930070008"
+    type: "paper"
+    location: "https://doi.org/10.1007/s004930070008"
+    relationship: "background"
+    note: >-
+      Establishes s(C_p^2) <= 4p - 2, yielding the affine-hyperplane
+      multiplicity bound M_aff = 4p - 3 in C53a/Olson.lean and C53a/Rank2Lift.lean.
+    author_endorsement: "not-contacted"
+  - title: "An improvement on Olson's constant for Z_p (+) Z_p"
+    authors:
+      - "Gautami Bhowmik"
+      - "Jan-Christoph Schlage-Puchta"
+    id: "DOI:10.4064/aa154-1-3"
+    type: "paper"
+    location: "https://doi.org/10.4064/aa154-1-3"
+    relationship: "background"
+    note: >-
+      Introduces the rank-3 zero-sum peeling framework (Lemmas 2.1 and 2.2)
+      formalized in C53a/Olson.lean and C53a/Rank2Lift.lean.
+    author_endorsement: "not-contacted"
+  - title: "Optimization Problems: Constant 53a (Davenport constant of C_n^3)"
+    contributors:
+      - name: "Terence Tao"
+        role: "maintainer"
+    id: "https://teorth.github.io/optimizationproblems/constants/53a.html"
+    type: "other"
+    location: "https://github.com/teorth/optimizationproblems/blob/main/constants/53a.md"
+    relationship: "background"
+    note: >-
+      Canonical problem registry defining C_53 := sup_{n >= 2} (D(C_n^3) - 1) / (n - 1)
+      and tracking upper and lower bounds (prior unstarred upper bound C_53 <= 4; tighter unrefereed starred candidates include [Xiang2026] 56/17* and [Eri53a2026] 62/19 approx. 3.263158*).
+
+status:
+  scope: >-
+    Self-contained end-to-end formalization on Mathlib v4.36.0 proving
+    every prerequisite from scratch with zero external axioms: group-ring
+    nilpotency in AddMonoidAlgebra (ZMod p) (Fin r -> ZMod q), Olson's
+    prime-power Davenport theorem, Ronyai's theorem s(C_p^2) <= 4p - 2,
+    Olson/Zhang's bound s_{<= 2p-2}(C_p^3) <= 4p - 2, BSP Lemma 2.1,
+    Wang-Zhao short zero-sums (3k <= 2p) via binomial-basis polynomial
+    interpolation, BSP Lemma 2.2 hyperplane lifting, 3D Loomis-Whitney
+    projection inequality, real-cosine flat Fejer-Parseval spectral expansion,
+    closed-form infinite tail eta(C_p^3) <= 232 p for all primes p >= 101,
+    kernel-verified monotone pure-Nat certificates for finite primes 2 <= p <= 97,
+    RLE peeling verification, and universal strong induction on Q(n) yielding
+    C_53 <= 1679 / 434 < 38687 / 10000 < 4.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+  main_results:
+    - declaration: "C53a.c53a_davenport_upper_bound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+
+related_formalizations: []
+
+automation:
+  methods:
+    - method: "agent"
+      prompting_notes: >-
+        AI-assisted Lean 4.36.0 formalization and tactic proof synthesis for
+        group-ring nilpotency, polynomial interpolation, Loomis-Whitney expansion,
+        real-cosine Fejer-Parseval bounds, RLE peeling certificates, and prime-power
+        induction (using rfl, decide, norm_num, omega, linarith, and ring).
+
+fidelity:
+  divergences: >-
+    Original unconditional improvement over the prior unstarred upper bound C_53 <= 4. Formalizes the exact
+    teorth/optimizationproblems constant C_53 in pure Mathlib in Challenge.lean
+    with zero hidden hypotheses, proving both the universal lower bound
+    3n - 2 <= D(C_n^3) (certifying non-degeneracy) and the exact rational
+    bound C_53 <= 1679 / 434 < 38687 / 10000 < 4 with zero external axioms.
+
+review:
+  status: "unreviewed"
+  notes: >-
+    Mechanically checked in Lean 4.36.0 under standard axioms [propext,
+    Quot.sound, Classical.choice].
+
+alignment:
+  namespace: "C53a"
+  statements:
+    - source: "teorth/optimizationproblems constant 53a (Davenport constant of C_n^3)"
+      lean: "C53a.c53a_davenport_upper_bound"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Proves 3n - 2 <= D(C_n^3), 434(D(C_n^3) - 1) <= 1679(n - 1) for all
+        n >= 2, BddAbove, 3 <= C_53 <= 1679 / 434 < 38687 / 10000 < 4.
+    - source: "Universal prime-power Davenport induction"
+      lean: "C53a.davenport_pointwise_bound"
+      module: "C53a.Main"
+      status: "proved"
+      note: "Proves 434 D(C_n^3) + 377 Q(n) + 868 <= 1679 n for all n >= 2."
+    - source: "Closed-form Fejer-Parseval infinite tail"
+      lean: "C53a.eta_fejer_infinite_tail"
+      module: "C53a.FejerParseval"
+      status: "proved"
+      note: "Proves eta(C_p^3) <= 232 p unconditionally for all primes p >= 101."
+    - source: "Olson prime-power Davenport theorem and Ronyai's theorem"
+      lean: "C53a.olson_prime_power_davenport"
+      module: "C53a.Olson"
+      status: "proved"
+      note: "Proves D(C_{p^a}^3) = 3 p^a - 2 and s(C_p^2) <= 4p - 2 from first principles."
+
+acknowledgements: >-
+  Built on Mathlib v4.36.0 and Lean 4.36.0. Builds mathematically on the
+  zero-sum framework of Olson (1969), Ronyai (2000), Bhowmik and Schlage-Puchta
+  (2012), Wang and Zhao (2017), and Loomis and Whitney (1949).
