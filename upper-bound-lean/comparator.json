@@ -2,7 +2,10 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "C53a.c53a_davenport_upper_bound"
+    "Constant53.c53_lower_bound",
+    "Constant53.c53_le_229_div_71",
+    "Constant53.c53_lt_461_div_142",
+    "Constant53.c53_upper_bound"
   ],
   "definition_names": [],
   "permitted_axioms": [

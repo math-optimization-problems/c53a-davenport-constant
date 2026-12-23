@@ -1,32 +1,27 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 version: "v0.4"
 
 project:
-  name: "Exact Rational Upper Bound on the Normalized Davenport Constant of C_n^3 (C_53 <= 1679/434)"
+  name: "Uniform Upper Bound C_53 <= 229/71 for the Rank-Three Davenport Constant"
   description: >-
-    Lean 4.36.0 + Mathlib v4.36.0 formalization proving the exact rational
-    upper bound C_53 := sup_{n >= 2} (D(C_n^3) - 1) / (n - 1) <= 1679 / 434
-    (approx 3.86866359 < 38687 / 10000 < 4) on the uniform normalized Davenport
-    constant for rank-3 finite abelian groups C_n^3 (teorth/optimizationproblems
-    constant 53a), lowering the prior unstarred upper bound C_53 <= 4 by
-    57 / 434 (approx 0.1313). Key components formalized in Lean include Olson's
-    prime-power group-ring nilpotency theorem (D(C_{p^a}^3) = 3 p^a - 2),
-    Ronyai's theorem s(C_p^2) <= 4p - 2 (p >= 3), the rank-3 short zero-sum
-    bound s_{<= 2p - 2}(C_p^3) <= 4p - 2 (p >= 3), Bhowmik-Schlage-Puchta
-    Lemmas 2.1 and 2.2, Wang-Zhao's rank-2 short zero-sum bound (p >= 3,
-    3k <= 2p), the 3D Loomis-Whitney inequality, and a real-valued flat
-    Fejer-Parseval expansion. These feed a strong induction on n / Q(n), where
-    Q(n) = p_max(n)^{v_{p_max(n)}(n)} is the primary component associated with
-    the largest prime factor of n, proving 434 D(C_n^3) + 377 Q(n) + 868 <=
-    1679 n for all n >= 2. The proof uses only Lean's standard axioms (propext,
-    Quot.sound, Classical.choice) and introduces no additional axioms, with no
-    sorry, set_option, or native_decide in Solution.lean or its proof imports
-    (Challenge.lean retains the Comparator placeholder sorry).
+    Lean 4.36.0 formalization of the uniform upper bound
+    C_53 := sup_{n >= 2} (D(C_n^3) - 1) / (n - 1) <= 229 / 71
+    (approx. 3.225352, strictly below 461 / 142 approx. 3.246479 by
+    3 / 142 approx. 0.021127) for the rank-three finite abelian groups
+    C_n^3 = (ZMod n)^3 (teorth/optimizationproblems constant 53a),
+    together with the lower bound 3 <= C_53 and the weaker upper bound
+    C_53 <= 4. Reuses twelve MIT-licensed group-ring, telescoping,
+    Steinitz two-pack, and matroid-union modules from prior Lean 4
+    formalizations and adds eight algebraic modules proving a degree-5
+    group-ring ideal (J^5) moment-block theorem on rank-9 quadrics,
+    a rank-7/8 support classification, a Fourier-Parseval proof of
+    s_{<= 6}(C_5^3) <= 40 and eta(C_5^3) <= 45 (yielding A(5) = 15),
+    and conditional rank-7/8 support bounds with Edmonds-matroid-reserve
+    bounds yielding A(7) = 29, A(11) = 52, A(13) = 69, and A(17) = 94.
   authors:
     - "G. Du"
-  license: "Apache-2.0"
   responsible_maintainers:
     - "G. Du"
+  license: "MIT"
 
 classification:
   arxiv:
@@ -35,200 +30,169 @@ classification:
   msc2020:
     - "11B30"
     - "11B75"
-    - "11P70"
-    - "20K01"
 
 sources:
-  - title: "Prime-Power Induction and Flat Fejer-Parseval Bounds for D(C_n^3) (C_53 <= 1679/434)"
+  - title: "Optimization problems, constant 53a: Davenport constant for C_n^3"
     authors:
-      - "G. Du"
-    type: "original-proof"
-    location: "Solution.lean: C53a.c53a_davenport_upper_bound"
-    relationship: "other"
-    author_endorsement: "participated"
+      - "Damek Davis"
+      - "Paata Ivanisvili"
+      - "Terence Tao"
+    type: "web discussion"
+    id: "https://teorth.github.io/optimizationproblems/constants/53a.html"
+    relationship: "background"
     note: >-
-      Proof of the pointwise bound 434 D(C_n^3) + 377 Q(n) + 868 <= 1679 n for
-      all n >= 2 (hence C_53 <= 1679 / 434) using group-ring nilpotency,
-      binomial-basis polynomial interpolation, 3D Loomis-Whitney expansion,
-      flat Fejer-Parseval spectral estimates, and strong induction on n / Q(n).
+      Problem catalog defining C_53 and recording prior unstarred and
+      starred upper bounds (including 461/142 unstarred and 16/5 starred).
+  - title: "Sharpened Upper Bounds for the Davenport Constant C_53 of C_n^3: A Machine-Verified Proof of C_53 <= 56/17"
+    authors:
+      - "Chucheng Xiang"
+    type: "paper"
+    id: "https://doi.org/10.5281/zenodo.25004522"
+    relationship: "adapts"
+    note: >-
+      Foundational Lean 4 telescoping, group-ring Olson, Freeze-Schmid,
+      DoubleDavenport, HanZhang, SmallPrimes, and ReiherSq infrastructure
+      reused here.
+  - title: "Improved Uniform Upper Bounds for the Davenport Constant C_53 of C_n^3 via Two-Pack Steinitz-Exchange Interpolation, Quadric Multiplicity Absorption, and Eight-Core Saturation"
+    authors:
+      - "Lluís Eriksson"
+    type: "paper"
+    id: "https://airr.science/papers/ARR-2026-0X5MY2WQD59SBS8A/"
+    relationship: "adapts"
+    note: >-
+      Two-pack Steinitz-exchange interpolation (TwoPack.lean and
+      SteinitzTwoPack.lean) adapted here.
+  - title: "A Uniform Upper Bound C_53 <= 231/71 for the Rank-Three Davenport Constant and Sub-13/4 Bounds Away from n = 143"
+    authors:
+      - "Anders Houlberg"
+    type: "paper"
+    id: "https://doi.org/10.5281/zenodo.25334452"
+    relationship: "adapts"
+    note: >-
+      Prior MIT-licensed formalization structure and MatroidUnion.lean
+      Edmonds matroid-partition infrastructure adapted here; the present
+      work replaces brute-force finite certificate tables with algebraic
+      J^5 quadric-block, rank-7/8 support, and p = 5 Parseval modules to
+      sharpen A(5), A(7), A(11) and lower the uniform bound to 229/71.
+  - title: "Zero-sum problems in finite abelian groups: A survey"
+    authors:
+      - "Weidong Gao"
+      - "Alfred Geroldinger"
+    type: "paper"
+    id: "doi:10.1016/j.exmath.2006.07.002"
+    relationship: "background"
+    note: "Survey reference for the rank-three Davenport constant and lower bound 3 <= C_53."
   - title: "A combinatorial problem on finite Abelian groups, I"
     authors:
       - "John E. Olson"
-    id: "DOI:10.1016/0022-314X(69)90021-3"
     type: "paper"
-    location: "https://doi.org/10.1016/0022-314X(69)90021-3"
+    id: "doi:10.1016/0022-314x(69)90021-3"
     relationship: "background"
-    note: >-
-      Proves D(C_{p^a}^r) = r(p^a - 1) + 1 via group-ring nilpotency over F_p
-      (Journal of Number Theory 1 (1969), 8-10). Formalized in C53a/Olson.lean.
-    author_endorsement: "not-contacted"
-  - title: "On a Conjecture of Kemnitz"
+    note: "Group-ring nilpotency method for D(C_{p^a}^r) = r(p^a - 1) + 1."
+  - title: "On Kemnitz' conjecture concerning lattice-points in the plane"
     authors:
-      - "Lajos Ronyai"
-    id: "DOI:10.1007/s004930070008"
+      - "Christian Reiher"
     type: "paper"
-    location: "https://doi.org/10.1007/s004930070008"
+    id: "doi:10.1007/s11139-006-0256-y"
     relationship: "background"
-    note: >-
-      Establishes s(C_p^2) <= 4p - 2 for odd primes p >= 3 (Combinatorica 20
-      (2000), 569-573), yielding the affine-hyperplane multiplicity bound
-      M_aff = 4p - 3 in C53a/Olson.lean and C53a/Rank2Lift.lean.
-    author_endorsement: "not-contacted"
+    note: "Chevalley-Warning polynomial method for zero-sum subsequences in C_p^2."
   - title: "Davenport's constant for groups with large exponent"
     authors:
       - "Gautami Bhowmik"
       - "Jan-Christoph Schlage-Puchta"
-    id: "DOI:10.1090/conm/579/11515"
     type: "paper"
-    location: "https://doi.org/10.1090/conm/579/11515"
+    id: "doi:10.1090/conm/579/11515"
     relationship: "background"
-    note: >-
-      Contemporary Mathematics 579 (2012), 21-31. Lemma 2.1 gives the rank-3
-      bound s_{<= (3p-1)/2}(C_p^3) <= 6p - 3 and Lemma 2.2 lifts short zero-sum
-      bounds from lower rank via hyperplanes; formalized in C53a/Olson.lean and
-      C53a/Rank2Lift.lean.
-    author_endorsement: "not-contacted"
-  - title: "On zero-sum subsequences of length not exceeding a given number"
-    authors:
-      - "Chunlin Wang"
-      - "Kevin Zhao"
-    id: "DOI:10.1016/j.jnt.2016.12.019"
-    type: "paper"
-    location: "https://doi.org/10.1016/j.jnt.2016.12.019"
-    relationship: "background"
-    note: >-
-      Journal of Number Theory 176 (2017), 365-374. Background reference for
-      rank-2 short zero-sum estimates; C53a/Rank2Lift.lean proves the variant
-      needed here for primes p >= 3 and 3k <= 2p.
-    author_endorsement: "not-contacted"
-  - title: "An inequality related to the isoperimetric inequality"
-    authors:
-      - "L. H. Loomis"
-      - "H. Whitney"
-    id: "DOI:10.1090/S0002-9904-1949-09320-5"
-    type: "paper"
-    location: "https://doi.org/10.1090/S0002-9904-1949-09320-5"
-    relationship: "background"
-    note: >-
-      Bulletin of the American Mathematical Society 55 (1949), no. 10, 961-962.
-      The 3D discrete projection inequality is proved in C53a/LoomisWhitney.lean.
-    author_endorsement: "not-contacted"
+    note: "Inductive multiwise Davenport constant inequalities for composite moduli."
   - title: "An upper bound for the Davenport constant of C_n^3"
     authors:
       - "Max Grinsztajn"
+    type: "paper"
     id: "https://github.com/maaxgrin/davenport-cn3-bound/blob/main/davenport_cn3_bound.pdf"
-    type: "other"
-    location: "https://github.com/maaxgrin/davenport-cn3-bound/blob/main/davenport_cn3_bound.pdf"
     relationship: "background"
-    note: >-
-      Prior unstarred upper bound [Grinsztajn2026]: D(C_n^3) <= 4n - P(n) - 2,
-      where P(n) = max_{p^a || n} p^a is the largest primary component of n,
-      giving C_53 <= 4.
-    author_endorsement: "not-contacted"
-  - title: "Optimization Problems: Constant 53a (Davenport constant of C_n^3)"
-    contributors:
-      - name: "Terence Tao"
-        role: "maintainer"
-    id: "https://teorth.github.io/optimizationproblems/constants/53a.html"
-    type: "other"
-    location: "https://github.com/teorth/optimizationproblems/blob/main/constants/53a.md"
-    relationship: "background"
-    note: >-
-      Problem registry defining C_53 := sup_{n >= 2} (D(C_n^3) - 1) / (n - 1)
-      and cataloging bounds (prior unstarred upper bound C_53 <= 4
-      [Grinsztajn2026]; tighter unrefereed starred candidates include
-      [Xiang2026] 56/17* and [Eri53a2026] 62/19 approx. 3.263158*).
+    note: "Source of the weaker upper bound C_53 <= 4 included in Challenge.lean."
+
+related_formalizations:
+  - id: "https://github.com/xccElephant/davenport-c53-lean/tree/e4b3504d00e5fd0be5e4bfd9a301fb6e8edc7e8d"
+    relationship: "adapts"
+    note: "MIT-licensed Lean 4 proof infrastructure for C_53 <= 56/17 adapted in the base modules."
+  - id: "https://github.com/lluiseriksson/davenport-c53-steinitz/tree/0ecb48741c3068a0140c70d56362acf8285ad379"
+    relationship: "adapts"
+    note: "MIT-licensed Lean 4 Steinitz two-pack modules (TwoPack.lean, SteinitzTwoPack.lean) reused here."
+  - id: "https://github.com/joangorting/ainders-davenport-c3-palomar-53a/tree/a4a4dcfd0e36cf793d7f57cb8fb857ecf6ff86b3"
+    relationship: "adapts"
+    note: "MIT-licensed Lean 4 formalization for C_53 <= 461/142 (PALOMAR-2026-12-19-000306 v1); twelve base modules including MatroidUnion.lean are adapted, and earlier finite certificate tables are replaced by eight algebraic modules (retaining the 945 divisor-case checks in Global229.lean)."
+  - id: "https://github.com/google-deepmind/formal-conjectures/pull/9075"
+    relationship: "adapts"
+    note: "Apache-2.0 source for Constant53.davenportConstant, Constant53.normalizedDavenport, Constant53.C53, c53_lower_bound, and c53_upper_bound."
+  - id: "https://github.com/math-optimization-problems/c53a-davenport-constant/tree/29e86901ff0e0a9ef48710b62a486c1cd16f444f"
+    relationship: "supersedes"
+    note: "Author's earlier formalization proving C_53 <= 1679/434 (PALOMAR-2026-12-19-000254 v1); superseded in bound strength by C_53 <= 229/71."
 
 status:
   scope: >-
-    Proves C53a.c53a_davenport_upper_bound on Lean 4.36.0 + Mathlib v4.36.0
-    using only standard axioms [propext, Quot.sound, Classical.choice], with no
-    sorry in Solution.lean or its proof imports (Challenge.lean retains the
-    Comparator placeholder sorry). Prime-local bounds in C53a/Main.lean are
-    handled in four regimes: p = 2 via davenportK_two_le (k >= 2); 3 <= p <= 37
-    via eta_rank3_of_rank2 with RLE peeling (plus two extra fejerCertOkL checks
-    at p = 29); 41 <= p <= 97 via monotone Nat certificates checked by
-    fejerCertOk; and all primes p >= 101 via the closed-form tail bound
-    eta(C_p^3) <= 232 p. Strong induction on n / Q(n) yields 434 D(C_n^3) +
-    377 Q(n) + 868 <= 1679 n for all n >= 2 and C_53 <= 1679 / 434.
+    Four theorems in namespace Constant53 are matched between Challenge.lean
+    and Solution.lean: Constant53.c53_lower_bound (3 <= C53),
+    Constant53.c53_le_229_div_71 (C53 <= 229/71),
+    Constant53.c53_lt_461_div_142 (C53 < 461/142), and
+    Constant53.c53_upper_bound (C53 <= 4). Solution.lean and all imported
+    DavenportC53 modules contain zero sorry placeholders; the four
+    intentional sorry placeholders in Challenge.lean are excluded from
+    sorry_count. The formalization establishes an upper bound of 229/71
+    and does not claim equality at n = 143 or the conjecture C_53 = 3.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
     - "propext"
-    - "Quot.sound"
     - "Classical.choice"
-  main_results:
-    - declaration: "C53a.c53a_davenport_upper_bound"
-      file: "Solution.lean"
-      sorry_count: 0
-      axioms:
-        - "propext"
-        - "Quot.sound"
-        - "Classical.choice"
-      comparator_config: "comparator.json"
-
-related_formalizations: []
+    - "Quot.sound"
 
 automation:
   methods:
     - method: "agent"
       prompting_notes: >-
-        Offline scripts produced the finite RLE peeling and Fejer-Parseval
-        parameters for primes <= 97; AI-assisted Lean 4.36.0 formalization and
-        tactic proof synthesis produced the analytic proofs and kernel checks
-        (using rfl, decide, norm_num, omega, linarith, and ring).
-
-fidelity:
-  divergences: >-
-    Challenge.lean encodes sequences over C_n^3 as Multisets over Fin 3 -> ZMod n,
-    defines davenport n via Nat.sInf, and defines C_53 via sSup over the set of
-    normalized ratios (D(C_n^3) - 1) / (n - 1) for n >= 2 (matching
-    constants/53a.md; n < 2 is excluded). Non-emptiness of the underlying sets
-    and BddAbove of the normalized ratios are proved explicitly so neither sInf
-    nor sSup takes a junk default value. Note that the intermediate quantity
-    Q(n) = p_max(n)^{v_{p_max(n)}(n)} is the primary component of the largest
-    prime factor of n, not max_{p^a || n} p^a as in [Grinsztajn2026]; Q(n) does
-    not appear in the final constant C_53.
+        AI assisted with writing the Lean 4 proofs and finite divisor-case
+        verification checks in DavenportC53.
 
 review:
   status: "unreviewed"
-  notes: >-
-    Built and checked in Lean 4.36.0 under standard axioms [propext,
-    Quot.sound, Classical.choice].
+
+fidelity:
+  divergences: >-
+    Relative to Formal Conjectures PR #9075, the FormalConjecturesUtil
+    import, upstream attributes, and the open exact-value problem are
+    omitted in favor of direct Mathlib imports. In both Challenge.lean and
+    DavenportC53/Statement.lean, the NeZero n instance inside
+    Constant53.normalizedDavenport uses the explicit term
+    Nat.ne_of_gt (Nat.lt_of_lt_of_le (Nat.zero_lt_succ 1) hn) instead of
+    a tactic-generated proof so exported auxiliary declarations stay
+    aligned across modules. The theorems Constant53.c53_le_229_div_71 and
+    Constant53.c53_lt_461_div_142 extend PR #9075. Relative to the
+    teorth/optimizationproblems constant 53a table, 229/71 improves the
+    unstarred bound 461/142 by 3/142, while remaining above the starred
+    entry 16/5 (limited independent verification under the table convention).
 
 alignment:
-  namespace: "C53a"
+  namespace: "Constant53"
   statements:
-    - source: "teorth/optimizationproblems constant 53a (normalized Davenport constant of C_n^3)"
-      lean: "C53a.c53a_davenport_upper_bound"
+    - source: "Formal Conjectures PR #9075, lower bound 3 <= C_53"
+      lean: "Constant53.c53_lower_bound"
       module: "Solution"
       status: "proved"
-      note: >-
-        Proves 3n - 2 <= D(C_n^3), 434(D(C_n^3) - 1) <= 1679(n - 1) for all
-        n >= 2, BddAbove, and 3 <= C_53 <= 1679 / 434 < 38687 / 10000 < 4.
-    - source: "Pointwise Davenport bound by strong induction on n / Q(n)"
-      lean: "C53a.davenport_pointwise_bound"
-      module: "C53a.Main"
+    - source: "Uniform upper bound C_53 <= 229/71"
+      lean: "Constant53.c53_le_229_div_71"
+      module: "Solution"
       status: "proved"
-      note: "Proves 434 D(C_n^3) + 377 Q(n) + 868 <= 1679 n for all n >= 2."
-    - source: "Closed-form Fejer-Parseval infinite tail"
-      lean: "C53a.eta_fejer_infinite_tail"
-      module: "C53a.FejerParseval"
+    - source: "Strict improvement C_53 < 461/142"
+      lean: "Constant53.c53_lt_461_div_142"
+      module: "Solution"
       status: "proved"
-      note: "Proves eta(C_p^3) <= 232 p for all primes p >= 101."
-    - source: "Olson prime-power Davenport theorem"
-      lean: "C53a.olson_prime_power_davenport"
-      module: "C53a.Olson"
+    - source: "Formal Conjectures PR #9075, upper bound C_53 <= 4"
+      lean: "Constant53.c53_upper_bound"
+      module: "Solution"
       status: "proved"
-      note: "Proves D(C_{p^a}^3) = 3 p^a - 2 for prime p and a >= 1."
-    - source: "Ronyai's theorem for C_p^2"
-      lean: "C53a.ronyai_s_rank2_le"
-      module: "C53a.Olson"
-      status: "proved"
-      note: "Proves s(C_p^2) <= 4p - 2 for primes p >= 3."
 
 acknowledgements: >-
-  Built on Mathlib v4.36.0 and Lean 4.36.0. Builds mathematically on the
-  zero-sum results of Olson (1969), Ronyai (2000), Bhowmik and Schlage-Puchta
-  (2012), Wang and Zhao (2017), Loomis and Whitney (1949), and Grinsztajn
-  (2026).
+  Built on Lean 4.36.0 and Mathlib4, reusing MIT-licensed proof modules from
+  Chucheng Xiang, Lluís Eriksson, and Anders Houlberg and Apache-2.0
+  definitions and challenge statements from Formal Conjectures PR #9075.

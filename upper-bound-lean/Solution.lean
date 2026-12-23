@@ -1,31 +1,28 @@
 module
 
-public import C53a.Main
+/-
+Copyright (c) 2026 G. Du. All rights reserved.
+Released under MIT license as described in the file LICENSE.
+-/
 
+public import DavenportC53.Statement
+import DavenportC53.Global229
 
 @[expose] public section
 
-namespace C53a
 
-abbrev TargetStatement : Prop :=
-  (∀ n : ℕ, 2 ≤ n → 3 * n - 2 ≤ davenport n) ∧
-  (∀ n : ℕ, 2 ≤ n → 434 * (davenport n - 1) ≤ 1679 * (n - 1)) ∧
-  BddAbove normalizedRatios ∧
-  (3 : ℝ) ≤ C_53 ∧
-  C_53 ≤ (1679 : ℝ) / (434 : ℝ) ∧
-  C_53 < (38687 : ℝ) / (10000 : ℝ) ∧
-  C_53 < (4 : ℝ)
+namespace Constant53
 
-theorem c53a_davenport_upper_bound : TargetStatement := by
-  have hlb : ∀ n : ℕ, 2 ≤ n → 3 * n - 2 ≤ davenport n :=
-    fun n hn => davenport_lower_bound (by omega)
-  have hub : ∀ n : ℕ, 2 ≤ n → 434 * (davenport n - 1) ≤ 1679 * (n - 1) :=
-    davenport_ratio_nat
-  have hbdd : BddAbove normalizedRatios := normalizedRatios_bddAbove
-  have hge3 : (3 : ℝ) ≤ C_53 := three_le_C_53
-  have hle : C_53 ≤ (1679 : ℝ) / (434 : ℝ) := C_53_le_exact
-  have hlt1 : C_53 < (38687 : ℝ) / (10000 : ℝ) := lt_of_le_of_lt hle (by norm_num)
-  have hlt2 : C_53 < (4 : ℝ) := lt_of_le_of_lt hle (by norm_num)
-  exact ⟨hlb, hub, hbdd, hge3, hle, hlt1, hlt2⟩
+theorem c53_lower_bound : (3 : ℝ) ≤ C53 :=
+  DavenportC53.C53_ge_three
 
-end C53a
+theorem c53_le_229_div_71 : C53 ≤ 229 / 71 :=
+  DavenportC53.C53_le_229_div_71
+
+theorem c53_lt_461_div_142 : C53 < 461 / 142 :=
+  DavenportC53.C53_lt_461_div_142
+
+theorem c53_upper_bound : C53 ≤ 4 :=
+  DavenportC53.C53_le_four
+
+end Constant53

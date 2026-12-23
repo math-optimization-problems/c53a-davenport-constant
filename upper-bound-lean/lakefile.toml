@@ -1,14 +1,24 @@
-name = "C53a"
-version = "0.1.0"
-defaultTargets = ["C53a", "Challenge", "Solution"]
+name = "davenport_c53_palomar"
+version = "0.3.0"
+description = "Lean 4 proof of the uniform upper bound C_53 <= 229/71"
+license = "MIT"
+keywords = ["math", "zero-sum", "davenport-constant"]
+defaultTargets = ["DavenportC53", "Solution"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
 
 [[require]]
 name = "mathlib"
-git = "https://github.com/leanprover-community/mathlib4.git"
-rev = "v4.36.0"
+scope = "leanprover-community"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
 
 [[lean_lib]]
-name = "C53a"
+name = "DavenportC53"
+globs = ["DavenportC53.+"]
 
 [[lean_lib]]
 name = "Challenge"
