@@ -11,12 +11,16 @@ project:
     together with the lower bound 3 <= C_53 and the weaker upper bound
     C_53 <= 4. Reuses twelve MIT-licensed group-ring, telescoping,
     Steinitz two-pack, and matroid-union modules from prior Lean 4
-    formalizations and adds eight algebraic modules proving a degree-5
-    group-ring ideal (J^5) moment-block theorem on rank-9 quadrics,
-    a rank-7/8 support classification, a Fourier-Parseval proof of
-    s_{<= 6}(C_5^3) <= 40 and eta(C_5^3) <= 45 (yielding A(5) = 15),
-    and conditional rank-7/8 support bounds with Edmonds-matroid-reserve
-    bounds yielding A(7) = 29, A(11) = 52, A(13) = 69, and A(17) = 94.
+    formalizations and adds eight modules combining a degree-5 group-ring ideal (J^5)
+    moment-block theorem on rank-9 quadrics, a rank-7/8 support
+    classification, a Fourier-Parseval proof with exhaustive kernel-reduced
+    finite-tuple verification (PureNatCertFive and FiberCompositions in
+    SmallPrimeFive40.lean) giving s_{<= 6}(C_5^3) <= 40 and eta(C_5^3) <= 45
+    (yielding A(5) = 15), and conditional rank-7/8 support with
+    Edmonds-matroid-reserve bounds yielding A(7) = 29 and A(11) = 52
+    (while Global229.lean derives A(13) = 69 and A(17) = 94 from the reused
+    Han-Zhang and Steinitz two-pack bounds, followed by 945 divisor-case
+    checks).
   authors:
     - "G. Du"
   responsible_maintainers:
@@ -50,9 +54,9 @@ sources:
     id: "https://doi.org/10.5281/zenodo.25004522"
     relationship: "adapts"
     note: >-
-      Foundational Lean 4 telescoping, group-ring Olson, Freeze-Schmid,
-      DoubleDavenport, HanZhang, SmallPrimes, and ReiherSq infrastructure
-      reused here.
+      Foundational Lean 4 modules (Defs.lean, GroupRingOlson.lean,
+      FreezeSchmid.lean, DoubleDavenport.lean, HanZhang.lean, SmallPrimes.lean,
+      and Telescoping.lean) ported from xccElephant/davenport-c53-lean.
   - title: "Improved Uniform Upper Bounds for the Davenport Constant C_53 of C_n^3 via Two-Pack Steinitz-Exchange Interpolation, Quadric Multiplicity Absorption, and Eight-Core Saturation"
     authors:
       - "Lluís Eriksson"
@@ -60,8 +64,11 @@ sources:
     id: "https://airr.science/papers/ARR-2026-0X5MY2WQD59SBS8A/"
     relationship: "adapts"
     note: >-
-      Two-pack Steinitz-exchange interpolation (TwoPack.lean and
-      SteinitzTwoPack.lean) adapted here.
+      Mathematical source for two-pack Steinitz-exchange interpolation
+      (Lemmas 3.1-3.2 and Theorem 3.3); the Lean modules TwoPack.lean and
+      SteinitzTwoPack.lean are inherited from Anders Houlberg's independent
+      MIT formalization of Eriksson (2026) in
+      joangorting/ainders-davenport-c3-palomar-53a.
   - title: "A Uniform Upper Bound C_53 <= 231/71 for the Rank-Three Davenport Constant and Sub-13/4 Bounds Away from n = 143"
     authors:
       - "Anders Houlberg"
@@ -69,11 +76,15 @@ sources:
     id: "https://doi.org/10.5281/zenodo.25334452"
     relationship: "adapts"
     note: >-
-      Prior MIT-licensed formalization structure and MatroidUnion.lean
-      Edmonds matroid-partition infrastructure adapted here; the present
-      work replaces brute-force finite certificate tables with algebraic
-      J^5 quadric-block, rank-7/8 support, and p = 5 Parseval modules to
-      sharpen A(5), A(7), A(11) and lower the uniform bound to 229/71.
+      Prior MIT-licensed formalization providing ReiherSq.lean, TwoPack.lean,
+      SteinitzTwoPack.lean, MatroidUnion.lean, and Statement.lean (the latter
+      adapting Formal Conjectures PR #9075, Apache-2.0); earlier finite tables
+      (EtaFiveCert, EtaSevenCert*) are replaced by eight modules combining
+      J^5 quadric-block, rank-7/8 support, and p = 5 Parseval reductions with
+      exhaustive kernel-reduced finite-tuple verification in
+      SmallPrimeFive40.lean (sections PureNatCertFive and FiberCompositions)
+      and 945 divisor-case checks in Global229.lean to sharpen A(5), A(7),
+      and A(11) and lower the uniform bound to 229/71.
   - title: "Zero-sum problems in finite abelian groups: A survey"
     authors:
       - "Weidong Gao"
@@ -115,13 +126,31 @@ sources:
 related_formalizations:
   - id: "https://github.com/xccElephant/davenport-c53-lean/tree/e4b3504d00e5fd0be5e4bfd9a301fb6e8edc7e8d"
     relationship: "adapts"
-    note: "MIT-licensed Lean 4 proof infrastructure for C_53 <= 56/17 adapted in the base modules."
+    note: >-
+      MIT-licensed Lean 4 proof infrastructure for C_53 <= 56/17; seven
+      modules (Defs.lean, GroupRingOlson.lean, FreezeSchmid.lean,
+      DoubleDavenport.lean, HanZhang.lean, SmallPrimes.lean, Telescoping.lean)
+      are ported from this repository.
   - id: "https://github.com/lluiseriksson/davenport-c53-steinitz/tree/0ecb48741c3068a0140c70d56362acf8285ad379"
-    relationship: "adapts"
-    note: "MIT-licensed Lean 4 Steinitz two-pack modules (TwoPack.lean, SteinitzTwoPack.lean) reused here."
+    relationship: "other"
+    note: >-
+      Companion Lean 4 repository for Eriksson (2026); TwoPack.lean and
+      SteinitzTwoPack.lean in this package come from Anders Houlberg's
+      independent MIT formalization of Eriksson (2026) in
+      joangorting/ainders-davenport-c3-palomar-53a (whose headers note no
+      upstream code reuse).
   - id: "https://github.com/joangorting/ainders-davenport-c3-palomar-53a/tree/a4a4dcfd0e36cf793d7f57cb8fb857ecf6ff86b3"
     relationship: "adapts"
-    note: "MIT-licensed Lean 4 formalization for C_53 <= 461/142 (PALOMAR-2026-12-19-000306 v1); twelve base modules including MatroidUnion.lean are adapted, and earlier finite certificate tables are replaced by eight algebraic modules (retaining the 945 divisor-case checks in Global229.lean)."
+    note: >-
+      MIT-licensed Lean 4 formalization for C_53 <= 461/142
+      (PALOMAR-2026-12-19-000306 v1); five modules (ReiherSq.lean,
+      TwoPack.lean, SteinitzTwoPack.lean, MatroidUnion.lean, and
+      Statement.lean) are inherited alongside the seven modules ported from
+      xccElephant/davenport-c53-lean. Earlier finite certificate tables
+      (EtaFiveCert, EtaSevenCert*) are replaced by eight modules that retain
+      exhaustive kernel-reduced finite-tuple checks in SmallPrimeFive40.lean
+      (PureNatCertFive and FiberCompositions) and 945 divisor-case checks in
+      Global229.lean.
   - id: "https://github.com/google-deepmind/formal-conjectures/pull/9075"
     relationship: "adapts"
     note: "Apache-2.0 source for Constant53.davenportConstant, Constant53.normalizedDavenport, Constant53.C53, c53_lower_bound, and c53_upper_bound."
@@ -151,8 +180,10 @@ automation:
   methods:
     - method: "agent"
       prompting_notes: >-
-        AI assisted with writing the Lean 4 proofs and finite divisor-case
-        verification checks in DavenportC53.
+        AI assisted with writing the Lean 4 proofs, the exhaustive
+        kernel-reduced finite-tuple checks in SmallPrimeFive40.lean
+        (PureNatCertFive and FiberCompositions), and the 945 divisor-case
+        verification checks in Global229.lean.
 
 review:
   status: "unreviewed"
